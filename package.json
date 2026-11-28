@@ -1,0 +1,30 @@
+{
+  "name": "symbioen-ocpp-sanitizer",
+  "version": "0.1.0",
+  "description": "Standalone zero-network default-deny OCPP 1.6J / 2.0.1 log sanitizer CLI",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "symbioen-ocpp-sanitizer": "./dist/cli.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/symbioen/symbioen-ocpp-sanitizer.git"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node -e \"import('node:fs').then(fs=>fs.chmodSync('dist/cli.js',0o755))\"",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "tsc --noEmit && vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
